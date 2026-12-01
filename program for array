@@ -1,0 +1,375 @@
+
+#include<iostream>
+#include<vector>
+#include<algorithm>
+using namespace std;
+
+class Array
+{
+    vector<int> a;
+    int n;
+
+public:
+
+    Array();
+
+    void insert();
+    void del();
+    void linear_search();
+    void binary_search();
+    void findmax();
+    void findmin();
+    void findreverse();
+    void mergearray();
+    void get();
+    void put();
+    void display();
+};
+Array::Array()
+{
+    cout<<"enter no. of elements: ";
+    cin>>n;
+
+    a.resize(n);
+
+    for(int i=0;i<n;i++)
+    {
+        cout<<"enter element "<<i<<" :";
+        cin>>a[i];
+    }
+}
+
+// 1. INSERTION
+void Array::insert()
+{
+    int pos,x;
+
+    cout<<"enter position: ";
+    cin>>pos;
+
+    cout<<"enter element: ";
+    cin>>x;
+
+    if(pos<0 || pos>n)
+    {
+        cout<<"invalid position!";
+        return;
+    }
+
+    a.insert(a.begin()+pos,x);
+    n++;
+}
+
+// 2. DELETION
+void Array::del()
+{
+    int del;
+
+    cout<<"\nenter element to delete: ";
+    cin>>del;
+
+    for(int i=0;i<n;i++)
+    {
+        if(a[i]==del)
+        {
+            for(int j=i;j<n-1;j++)
+            {
+                a[j]=a[j+1];
+            }
+
+            n--;
+            a.pop_back();
+            i--;
+        }
+    }
+}
+
+// 3. LINEAR SEARCH
+void Array::linear_search()
+{
+    int key,h=0;
+
+    cout<<"enter element to search: ";
+    cin>>key;
+
+    for(int i=0;i<n;i++)
+    {
+        if(a[i]==key)
+        {
+            cout<<"element found at:"<<i<<'\n';
+            h++;
+            break;
+        }
+    }
+
+    if(h==0)
+    {
+        cout<<"element not found!";
+    }
+}
+
+// 4. BINARY SEARCH
+void Array::binary_search()
+{
+    int key;
+
+    cout<<"enter element to search: ";
+    cin>>key;
+
+    vector<int>b=a;
+    sort(b.begin(),b.end());
+
+    int lb=0,ub=n-1,f=0;
+
+    while(lb<=ub)
+    {
+        int mid=(lb+ub)/2;
+
+        if(b[mid]==key)
+        {
+            cout<<"\nelement found at : "<<mid;
+            f++;
+            break;
+        }
+        else if(b[mid]>key)
+        {
+            ub=mid-1;
+        }
+        else
+        {
+            lb=mid+1;
+        }
+    }
+
+    if(f==0)
+    {
+        cout<<"element not found!\n";
+    }
+}
+
+// 5. FIND MAXIMUM
+void Array::findmax()
+{
+    if(n==0)
+        return;
+
+    int maxm=a[0];
+
+    for(int i=0;i<n;i++)
+    {
+        if(a[i]>maxm)
+        {
+            maxm=a[i];
+        }
+    }
+
+    cout<<"\nmaximum element:"<<maxm;
+}
+
+// 6. FIND MINIMUM
+void Array::findmin()
+{
+    if(n==0)
+        return;
+
+    int minm=a[0];
+
+    for(int i=0;i<n;i++)
+    {
+        if(a[i]<minm)
+        {
+            minm=a[i];
+        }
+    }
+
+    cout<<"\nminimum element:"<<minm;
+}
+
+// 7. REVERSE ARRAY
+void Array::findreverse()
+{
+    vector<int>b;
+
+    for(int i=0;i<n;i++)
+    {
+        b.push_back(a[n-1-i]);
+    }
+
+    a=b;
+
+    cout<<"\nreversed array:\n";
+
+    for(int i=0;i<n;i++)
+    {
+        cout<<a[i]<<" ";
+    }
+}
+
+// 8. MERGE TWO SORTED ARRAYS
+void Array::mergearray()
+{
+    int m;
+
+    cout<<"\nenter size of second array: ";
+    cin>>m;
+
+    vector<int>b(m);
+
+    for(int i=0;i<m;i++)
+    {
+        cout<<"enter element "<<i<<" :";
+        cin>>b[i];
+    }
+
+    vector<int>c;
+
+    sort(a.begin(),a.end());
+    sort(b.begin(),b.end());
+
+    int i=0,j=0,k=0;
+
+    while(i<n && j<m)
+    {
+        if(a[i]<b[j])
+        {
+            c.push_back(a[i]);
+            i++;
+        }
+        else
+        {
+            c.push_back(b[j]);
+            j++;
+        }
+
+        k++;
+    }
+
+    while(i<n)
+    {
+        c.push_back(a[i]);
+        i++;
+        k++;
+    }
+
+    while(j<m)
+    {
+        c.push_back(b[j]);
+        j++;
+        k++;
+    }
+
+    cout<<"merged array:\n";
+
+    for(int o=0;o<k;o++)
+    {
+        cout<<c[o]<<" ";
+    }
+}
+
+// GET
+void Array::get()
+{
+    for(int i=0;i<n;i++)
+    {
+        cout<<a[i]<<" ";
+    }
+
+    cout<<endl;
+}
+
+// PUT
+void Array::put()
+{
+    for(int i=0;i<n;i++)
+    {
+        cout<<a[i]<<" ";
+    }
+
+    cout<<endl;
+}
+
+// DISPLAY
+void Array::display()
+{
+    for(int i=0;i<n;i++)
+    {
+        cout<<a[i]<<" ";
+    }
+
+    cout<<endl;
+}
+
+// MAIN FUNCTION
+int main()
+{
+    Array obj;
+    int ch;
+
+    do
+    {
+        cout<<"\n\n----- ARRAY OPERATIONS -----";
+
+        cout<<"\n1. Insertion";
+        cout<<"\n2. Deletion";
+        cout<<"\n3. Linear Search";
+        cout<<"\n4. Binary Search";
+        cout<<"\n5. Find Maximum";
+        cout<<"\n6. Find Minimum";
+        cout<<"\n7. Reverse Array";
+        cout<<"\n8. Merge Array";
+        cout<<"\n9. Display Array";
+        cout<<"\n0. Exit";
+
+        cout<<"\nenter your choice: ";
+        cin>>ch;
+
+        switch(ch)
+        {
+            case 1:
+                obj.insert();
+                break;
+
+            case 2:
+                obj.del();
+                break;
+
+            case 3:
+                obj.linear_search();
+                break;
+
+            case 4:
+                obj.binary_search();
+                break;
+
+            case 5:
+                obj.findmax();
+                break;
+
+            case 6:
+                obj.findmin();
+                break;
+
+            case 7:
+                obj.findreverse();
+                break;
+
+            case 8:
+                obj.mergearray();
+                break;
+
+            case 9:
+                obj.display();
+                break;
+
+            case 0:
+                cout<<"program ended!";
+                break;
+
+            default:
+                cout<<"invalid choice!";
+        }
+
+    }while(ch!=0);
+
+    return 0;
+}

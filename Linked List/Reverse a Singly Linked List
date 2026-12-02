@@ -1,0 +1,37 @@
+#include<iostream>
+using namespace std;
+struct Node
+{int data;
+ Node* next; };
+Node* reverseList(Node* head)
+{    Node* prev=NULL;
+    Node* current=head;
+    Node* nextNode=NULL;
+    while(current!=NULL)
+    { nextNode=current->next;
+        current->next=prev;
+        prev=current;
+        current=nextNode;
+    }
+    return prev;
+}
+void display(Node* head)
+{ Node* temp=head;
+    while(temp!=NULL)
+    { cout<<temp->data<<" ";
+        temp=temp->next;
+    }
+}
+
+int main()
+{    Node* head=new Node();
+    head->data=10;
+    head->next=new Node();
+    head->next->data=20;
+    head->next->next=new Node();
+    head->next->next->data=30;
+    head->next->next->next=NULL;
+    head=reverseList(head);
+    display(head);
+    return 0;
+}

@@ -1,0 +1,36 @@
+#include<iostream>
+using namespace std;
+struct Node
+{int data;
+ Node* next; };
+Node* insertPosition(Node* head,int value,int pos)
+{  Node* newNode=new Node();
+    newNode->data=value;
+    if(pos==1)
+    {newNode->next=head;
+     return newNode;    }
+    Node* temp=head;
+    for(int i=1;i<pos-1 && temp!=NULL;i++)
+    { temp=temp->next; }
+     if(temp==NULL)
+    {  cout<<"Invalid position";
+        delete newNode;
+        return head;    }
+    newNode->next=temp->next;
+    temp->next=newNode;
+    return head;
+}
+void display(Node* head)
+{    Node* temp=head;
+    while(temp!=NULL)
+    {   cout<<temp->data<<" ";
+        temp=temp->next; }
+ }
+int main()	
+{    Node* head=NULL;
+    head=insertPosition(head,10,1);
+    head=insertPosition(head,20,2);
+    head=insertPosition(head,43,3);
+    head=insertPosition(head,30,3);
+    display(head);
+    return 0; }

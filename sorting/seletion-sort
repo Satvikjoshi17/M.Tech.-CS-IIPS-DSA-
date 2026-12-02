@@ -1,0 +1,22 @@
+#include<iostream> 
+#include<vector>
+using namespace std;
+void selection_sort(int a[],int n){
+    for(int i=0;i<n-1;i++){
+        for(int j=i+1;j<n;j++){
+            if(a[j]<a[i]){
+                swap(a[j],a[i]);
+            }
+        }
+    }
+   cout<<"sorted array:";
+    for(int i=0;i<n;i++){
+        cout<<a[i]<<" ";
+    }
+}
+int main(){
+    int a[]={1,664,25,2,145,253,3};
+    int n=7;
+    selection_sort(a,n);
+    return 0;
+}

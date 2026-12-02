@@ -1,0 +1,56 @@
+#include<iostream>
+using namespace std;
+struct Node
+{int data;
+ Node* next; };
+Node* deleteValue(Node* head,int value)
+{
+    if(head==NULL)
+    {cout<<"List is empty";
+        return head;
+    }
+
+    if(head->data==value)
+    { Node* temp=head;
+        head=head->next;
+        delete temp;
+        return head;
+    }
+
+    Node* temp=head;
+    while(temp->next!=NULL && temp->next->data!=value)
+    {temp=temp->next;}
+
+    if(temp->next==NULL)
+    {cout<<"Value not found";
+     return head;
+    }
+
+    Node* del=temp->next;
+    temp->next=del->next;
+    delete del;
+    return head;
+}
+
+void display(Node* head)
+{Node* temp=head;
+    while(temp!=NULL)
+    { cout<<temp->data<<" ";
+        temp=temp->next;
+    }
+}
+
+int main()
+{   Node* head=new Node();
+    head->data=10;
+    head->next=new Node();
+    head->next->data=20;
+    head->next->next=new Node();
+    head->next->next->data=30;
+    head->next->next->next=new Node();
+    head->next->next->next->data=40;
+    head->next->next->next->next=NULL;
+    head=deleteValue(head,30);
+    display(head);
+    return 0;
+}

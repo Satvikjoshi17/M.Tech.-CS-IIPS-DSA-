@@ -1,0 +1,23 @@
+#include<iostream> 
+#include<vector>
+using namespace std;
+void bubble_sort(int a[],int n){
+    for(int i=0;i<n-1;i++){
+        for(int j=i+1;j<n-i-1;j++){
+            if(a[j+1]<a[j]){
+                int t=a[j+1];
+                a[j+1]=a[j];
+                a[j]=t;
+            }
+        }
+    } cout<<"sorted array:";
+    for(int i=0;i<n;i++){
+        cout<<a[i]<<" ";
+    }
+    
+}
+int main (){
+    int a[]={1,3,2,56,24},n=5;
+    bubble_sort(a,n);
+    return 0;
+}

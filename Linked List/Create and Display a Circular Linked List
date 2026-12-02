@@ -1,0 +1,46 @@
+#include<iostream>
+using namespace std;
+struct Node
+{int data;
+ Node* next; };
+Node* createCircularList(int n)
+{Node* head=NULL;
+    Node* temp=NULL;
+  for(int i=0;i<n;i++)
+    {Node* newNode=new Node();
+        cout<<"Enter data: ";
+        cin>>newNode->data;
+        newNode->next=NULL;
+        if(head==NULL)
+      {head=newNode;
+         temp=newNode;
+        }
+        else
+        {
+            temp->next=newNode;
+            temp=newNode;
+        }
+    }
+    if(temp!=NULL)
+    {temp->next=head;}
+    return head;
+}
+void display(Node* head)
+{    if(head==NULL)
+    {return;}
+    Node* temp=head;
+    do
+    {cout<<temp->data<<" ";
+        temp=temp->next;
+    }
+    while(temp!=head);
+}
+int main()
+{Node* head=NULL;
+    int n;
+    cout<<"Enter number of nodes: ";
+    cin>>n;
+  head=createCircularList(n);
+    display(head);
+    return 0;
+}

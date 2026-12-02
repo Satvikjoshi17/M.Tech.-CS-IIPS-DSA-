@@ -1,0 +1,36 @@
+#include<iostream>
+using namespace std;
+int stackArr[100];
+int top=-1;
+void push(int value)
+{if(top==99)
+    {cout<<"Stack Overflow";}
+    else
+    {top++;
+        stackArr[top]=value;
+    }
+}
+void pop()
+{ if(top==-1)
+    {cout<<"Stack Underflow";}
+    else
+    {cout<<"Deleted element: "<<stackArr[top];
+        top--;
+    }
+}
+void display()
+{if(top==-1)
+    {cout<<"Stack is empty";}
+    for(int i=top;i>=0;i--)
+    {cout<<stackArr[i]<<" ";}
+}
+int main()
+{ push(10);
+    push(20);
+    push(30);
+    display();
+    cout<<"\n";
+    pop();
+    cout<<"\n";
+    display();
+    return 0; }

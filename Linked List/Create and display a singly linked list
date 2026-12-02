@@ -1,0 +1,34 @@
+#include <iostream>
+using namespace std;
+struct Node
+{ int data;
+    Node* next; };
+Node* createList(int n){
+    Node* head = NULL;
+    Node* temp = NULL;
+    Node* newNode = NULL;
+    for (int i = 0; i < n; i++)
+    {newNode = new Node(); 
+        cout << "Enter value: ";
+        cin >> newNode->data;
+        newNode->next = NULL; 
+        if (head == NULL)
+        {  head = newNode;
+           temp = newNode; }
+        else
+        { temp->next = newNode; 
+            temp = newNode; } 
+    }return head; }
+void display(Node* head)
+{  Node* temp = head; 
+    while (temp != NULL)
+    {cout << temp->data << " "; 
+        temp = temp->next;         
+    }}
+int main()
+{   int n;
+    cout << "Enter number of nodes: ";    cin >> n;
+    Node* head = createList(n); 
+    cout << "Linked List: ";
+    display(head);              
+    return 0; }

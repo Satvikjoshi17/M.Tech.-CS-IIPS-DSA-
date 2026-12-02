@@ -1,0 +1,20 @@
+#include<iostream> 
+#include<vector>
+using namespace std;
+void insertion_sort(int a[],int n){
+    for(int i=1;i<n;i++){
+int curr=a[i];
+int prev=i-1;
+while(prev>0&&a[prev]>curr){
+    a[prev+1]=a[prev];
+    prev--;}
+ a[prev+1]=curr;
+ }cout<<"sorted array:";
+    for(int i=0;i<n;i++){
+        cout<<a[i]<<" ";
+                                    }                 }
+int main(){
+    int b[]={2,9,4,3},m=4;
+    insertion_sort(b,m);
+    return 0;
+}
